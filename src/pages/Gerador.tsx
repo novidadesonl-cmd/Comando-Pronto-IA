@@ -117,17 +117,17 @@ export default function Gerador() {
 
   return (
     <section>
-      <div className="mb-8 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-        <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-700">Gerador Interativo</p>
-        <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">Gerador de Prompts</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">
+      <div className="mb-8 glass glow-sm rounded-2xl p-8">
+        <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-400">Gerador Interativo</p>
+        <h1 className="mt-3 text-4xl font-black tracking-tight text-white md:text-5xl">Gerador de Prompts</h1>
+        <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-400">
           Escolha uma categoria, preencha os dados do negócio e gere um comando profissional para colar no ChatGPT, Gemini ou Claude.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.04fr_0.96fr]">
-        <form onSubmit={generatePrompt} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
-          <label className="grid gap-2 font-bold text-slate-800">
+        <form onSubmit={generatePrompt} className="glass rounded-2xl p-6 md:p-8">
+          <label className="grid gap-2 font-bold text-slate-200">
             Categoria
             <select
               value={category}
@@ -135,7 +135,7 @@ export default function Gerador() {
                 setCategory(event.target.value as PromptCategory);
                 setGeneratedPrompt('');
               }}
-              className="rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+              className="rounded-xl border border-white/10 bg-navy-900 px-4 py-3 text-slate-200 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             >
               {promptTemplates.map((template) => (
                 <option key={template.id} value={template.id}>
@@ -145,27 +145,27 @@ export default function Gerador() {
             </select>
           </label>
 
-          <p className="mt-4 rounded-2xl bg-blue-50 p-4 text-sm font-semibold leading-6 text-blue-950">
+          <p className="mt-4 rounded-xl border border-blue-500/20 bg-blue-500/5 p-4 text-sm font-semibold leading-6 text-blue-300">
             {selectedTemplate.description}
           </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {fields.map((field) => (
-              <label key={field.key} className={`grid gap-2 font-bold text-slate-800 ${field.textarea ? 'md:col-span-2' : ''}`}>
+              <label key={field.key} className={`grid gap-2 font-bold text-slate-300 ${field.textarea ? 'md:col-span-2' : ''}`}>
                 {field.label}
                 {field.textarea ? (
                   <textarea
                     value={form[field.key]}
                     onChange={(event) => updateField(field.key, event.target.value)}
                     placeholder={field.placeholder}
-                    className="min-h-28 rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                    className="min-h-28 rounded-xl border border-white/10 bg-navy-900 px-4 py-3 text-slate-200 placeholder-slate-600 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                   />
                 ) : (
                   <input
                     value={form[field.key]}
                     onChange={(event) => updateField(field.key, event.target.value)}
                     placeholder={field.placeholder}
-                    className="rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+                    className="rounded-xl border border-white/10 bg-navy-900 px-4 py-3 text-slate-200 placeholder-slate-600 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                   />
                 )}
               </label>
@@ -173,39 +173,39 @@ export default function Gerador() {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <button type="submit" className="rounded-full bg-gradient-to-r from-blue-700 to-emerald-600 px-6 py-3 font-black text-white shadow-lg">
+            <button type="submit" className="btn-gradient rounded-full px-6 py-3 shadow-lg shadow-blue-900/40">
               Gerar comando
             </button>
-            <button type="button" onClick={loadExample} className="rounded-full bg-blue-50 px-6 py-3 font-black text-blue-800 ring-1 ring-blue-100">
+            <button type="button" onClick={loadExample} className="rounded-full border border-blue-500/30 bg-blue-500/10 px-6 py-3 font-bold text-blue-300 hover:bg-blue-500/20 transition-colors">
               Usar exemplo
             </button>
-            <button type="button" onClick={clear} className="rounded-full bg-white px-6 py-3 font-black text-slate-700 ring-1 ring-slate-300">
+            <button type="button" onClick={clear} className="rounded-full border border-white/10 bg-white/5 px-6 py-3 font-bold text-slate-300 hover:bg-white/10 transition-colors">
               Limpar campos
             </button>
           </div>
         </form>
 
-        <aside className="rounded-3xl bg-slate-950 p-6 text-white shadow-xl md:p-8">
-          <p className="text-sm font-black uppercase tracking-[0.2em] text-emerald-300">Resultado</p>
-          <h2 className="mt-3 text-3xl font-black tracking-tight">Seu prompt pronto</h2>
+        <aside className="glass glow-border rounded-2xl p-6 md:p-8">
+          <p className="text-sm font-black uppercase tracking-[0.2em] text-emerald-400">Resultado</p>
+          <h2 className="mt-3 text-2xl font-black tracking-tight text-white">Seu prompt pronto</h2>
           {generatedPrompt ? (
             <>
-              <pre className="mt-5 max-h-[620px] overflow-auto whitespace-pre-wrap rounded-2xl bg-slate-900 p-5 text-sm leading-7 text-slate-100 ring-1 ring-white/10">
+              <pre className="mt-5 max-h-[560px] overflow-auto whitespace-pre-wrap rounded-xl border border-white/10 bg-navy-900/80 p-5 text-sm leading-7 text-slate-300">
                 {generatedPrompt}
               </pre>
-              <button onClick={copyPrompt} className="mt-5 rounded-full bg-emerald-500 px-6 py-3 font-black text-slate-950">
+              <button onClick={copyPrompt} className="mt-5 btn-gradient rounded-full px-6 py-3 shadow-lg shadow-blue-900/40">
                 Copiar prompt
               </button>
-              {copyStatus && <p className="mt-3 font-bold text-emerald-200">{copyStatus}</p>}
+              {copyStatus && <p className="mt-3 font-bold text-emerald-400">{copyStatus}</p>}
             </>
           ) : (
-            <p className="mt-5 leading-8 text-slate-300">Preencha os campos e clique em “Gerar comando”. O prompt aparecerá aqui.</p>
+            <p className="mt-5 leading-8 text-slate-400">Preencha os campos e clique em "Gerar comando". O prompt aparecerá aqui.</p>
           )}
 
-          <div className="mt-6 rounded-2xl bg-white/10 p-5 ring-1 ring-white/10">
-            <h3 className="font-black text-white">Como usar</h3>
-            <p className="mt-2 leading-7 text-slate-300">
-              Cole este comando na IA de sua preferência. Depois peça ajustes como “deixe mais humano”, “crie 3 variações” ou “remova clichês”.
+          <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-5">
+            <h3 className="font-bold text-white">Como usar</h3>
+            <p className="mt-2 leading-7 text-slate-400">
+              Cole este comando na IA de sua preferência. Depois peça ajustes como "deixe mais humano", "crie 3 variações" ou "remova clichês".
             </p>
           </div>
         </aside>
